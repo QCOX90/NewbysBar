@@ -1,0 +1,3049 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Newby’s Memphis | Highland Strip Bar, Food, Beer & Live Music</title>
+
+  <meta name="description" content="Newby’s Memphis is coming back to Highland. Cold beer, bar food, live music, game days, late nights, and Memphis memories." />
+
+  <style>
+    :root {
+      --black: #050505;
+      --black-soft: #101010;
+      --black-card: #151515;
+      --red: #ee2f24;
+      --red-dark: #9f1914;
+      --yellow: #fff22d;
+      --yellow-soft: #ffe96b;
+      --beer: #f5a623;
+      --beer-dark: #b76713;
+      --foam: #fff4c6;
+      --white: #ffffff;
+      --muted: #c9c9c9;
+      --gray: #858585;
+      --green-felt: #0d5630;
+      --border: rgba(255, 255, 255, 0.14);
+      --shadow-red: 0 0 28px rgba(238, 47, 36, 0.42);
+      --shadow-yellow: 0 0 26px rgba(255, 242, 45, 0.35);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max: 1220px;
+      --font-main: Arial, Helvetica, sans-serif;
+      --font-display: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      background:
+        radial-gradient(circle at top left, rgba(238, 47, 36, 0.16), transparent 32rem),
+        radial-gradient(circle at top right, rgba(255, 242, 45, 0.12), transparent 28rem),
+        linear-gradient(180deg, #050505 0%, #0b0b0b 42%, #050505 100%);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 50% 20%, transparent 0, transparent 26%, rgba(0,0,0,0.45) 100%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255,255,255,0.025) 0,
+          rgba(255,255,255,0.025) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+      mix-blend-mode: screen;
+      opacity: 0.16;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--yellow);
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--yellow);
+      box-shadow: var(--shadow-yellow);
+    }
+
+    .section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    .section--tight {
+      padding: 70px 0;
+    }
+
+    .section-heading {
+      display: grid;
+      gap: 14px;
+      max-width: 780px;
+      margin-bottom: 36px;
+    }
+
+    .section-heading.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+      justify-items: center;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+
+    .highlight {
+      color: var(--yellow);
+      text-shadow: var(--shadow-yellow);
+    }
+
+    .red-text {
+      color: var(--red);
+      text-shadow: var(--shadow-red);
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.82rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: #000;
+      box-shadow: var(--shadow-yellow);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 42px rgba(255, 242, 45, 0.48);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+      box-shadow: var(--shadow-red);
+    }
+
+    .btn-red:hover {
+      box-shadow: 0 0 42px rgba(238, 47, 36, 0.58);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--white);
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 242, 45, 0.6);
+      box-shadow: var(--shadow-yellow);
+    }
+
+    .top-strip {
+      position: relative;
+      overflow: hidden;
+      background: var(--red);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      font-weight: 950;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .ticker {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 24s linear infinite;
+    }
+
+    .ticker span {
+      padding: 11px 28px;
+    }
+
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5,5,5,0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.11);
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 220px;
+    }
+
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle, var(--red) 0 42%, #111 43% 100%);
+      border: 2px solid rgba(255, 242, 45, 0.85);
+      box-shadow: var(--shadow-yellow), var(--shadow-red);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-logo .fallback-n {
+      font-family: var(--font-display);
+      color: var(--yellow);
+      font-size: 2.4rem;
+      line-height: 1;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .brand-text {
+      display: grid;
+      line-height: 1;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      margin-top: 5px;
+      color: var(--yellow);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--yellow);
+      text-shadow: var(--shadow-yellow);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      border-radius: 12px;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: calc(100vh - 120px);
+      display: grid;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 84px 0 70px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(5,5,5,0.96) 0%, rgba(5,5,5,0.7) 48%, rgba(5,5,5,0.36) 100%),
+        url("newbys-front.jpg");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.88;
+      z-index: -3;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 880px;
+      height: 880px;
+      border-radius: 50%;
+      right: -300px;
+      top: -170px;
+      background:
+        radial-gradient(circle, rgba(238,47,36,0.34), transparent 58%),
+        radial-gradient(circle, rgba(255,242,45,0.15), transparent 52%);
+      filter: blur(4px);
+      z-index: -2;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(238, 47, 36, 0.18);
+      border: 1px solid rgba(255, 242, 45, 0.35);
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: var(--yellow);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      box-shadow: 0 0 34px rgba(238,47,36,0.22);
+      margin-bottom: 22px;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 0 0 0 0 rgba(255,242,45,0.75);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255,242,45,0.75); }
+      70% { box-shadow: 0 0 0 14px rgba(255,242,45,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,242,45,0); }
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 10vw, 9.8rem);
+      line-height: 0.84;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      text-shadow:
+        0 5px 0 #000,
+        0 0 38px rgba(238,47,36,0.4);
+    }
+
+    .hero h1 .line-yellow {
+      color: var(--yellow);
+      text-shadow:
+        0 5px 0 #000,
+        0 0 34px rgba(255,242,45,0.5);
+    }
+
+    .hero-copy {
+      margin: 26px 0 0;
+      color: #eeeeee;
+      font-size: clamp(1.08rem, 2vw, 1.34rem);
+      line-height: 1.65;
+      max-width: 660px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .countdown-card {
+      margin-top: 34px;
+      display: inline-grid;
+      grid-template-columns: repeat(4, minmax(72px, 1fr));
+      gap: 10px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 55px rgba(0,0,0,0.32);
+    }
+
+    .time-box {
+      text-align: center;
+      padding: 12px 10px;
+      border-radius: 16px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .time-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--yellow);
+      line-height: 1;
+    }
+
+    .time-box span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-feature {
+      min-height: 600px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      perspective: 1200px;
+    }
+
+    .neon-ring {
+      position: absolute;
+      width: min(560px, 90vw);
+      height: min(560px, 90vw);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, rgba(238,47,36,0.86) 0 31%, rgba(0,0,0,0.9) 32% 48%, transparent 49%),
+        conic-gradient(from 0deg, rgba(255,242,45,1), rgba(238,47,36,0.85), rgba(255,242,45,1));
+      box-shadow:
+        0 0 48px rgba(255,242,45,0.24),
+        0 0 80px rgba(238,47,36,0.28);
+      opacity: 0.85;
+      animation: ringGlow 4.2s ease-in-out infinite alternate;
+      transform: rotateX(8deg);
+    }
+
+    @keyframes ringGlow {
+      from {
+        filter: brightness(0.95);
+        transform: rotateX(8deg) scale(0.98);
+      }
+      to {
+        filter: brightness(1.17);
+        transform: rotateX(8deg) scale(1.02);
+      }
+    }
+
+    .neon-ring::before {
+      content: "NEWBY'S MEMPHIS";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: start center;
+      padding-top: 34px;
+      color: var(--yellow);
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2.6rem);
+      letter-spacing: 0.28em;
+      text-shadow: var(--shadow-yellow);
+    }
+
+    .neon-ring::after {
+      content: "N";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--yellow);
+      font-family: var(--font-display);
+      font-size: clamp(8rem, 19vw, 15rem);
+      text-shadow:
+        5px 5px 0 #000,
+        0 0 38px rgba(255,242,45,0.45);
+    }
+
+    .pour-scene {
+      position: relative;
+      width: 310px;
+      height: 470px;
+      transform-style: preserve-3d;
+      transform: rotateY(-13deg) rotateX(6deg);
+      z-index: 2;
+      animation: floatGlass 5s ease-in-out infinite;
+    }
+
+    @keyframes floatGlass {
+      0%, 100% { transform: rotateY(-13deg) rotateX(6deg) translateY(0); }
+      50% { transform: rotateY(-9deg) rotateX(8deg) translateY(-16px); }
+    }
+
+    .tap {
+      position: absolute;
+      top: -20px;
+      left: 58px;
+      width: 140px;
+      height: 60px;
+      border-radius: 18px 18px 8px 8px;
+      background:
+        linear-gradient(90deg, #252525, #666, #1a1a1a);
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 20px 32px rgba(0,0,0,0.4);
+      transform: rotate(-8deg);
+      z-index: 4;
+    }
+
+    .tap::before {
+      content: "";
+      position: absolute;
+      width: 34px;
+      height: 90px;
+      background:
+        linear-gradient(90deg, #151515, #4b4b4b, #111);
+      border-radius: 12px;
+      left: 86px;
+      top: -74px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .tap::after {
+      content: "";
+      position: absolute;
+      width: 46px;
+      height: 22px;
+      background: var(--red);
+      border: 2px solid var(--yellow);
+      border-radius: 999px;
+      left: 80px;
+      top: -86px;
+      box-shadow: var(--shadow-red);
+    }
+
+    .beer-stream {
+      position: absolute;
+      top: 42px;
+      left: 145px;
+      width: 28px;
+      height: 235px;
+      border-radius: 999px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.62), transparent 22%),
+        linear-gradient(180deg, #fff07a 0%, #f5a623 38%, #d77d16 100%);
+      box-shadow:
+        0 0 16px rgba(245,166,35,0.68),
+        0 0 38px rgba(255,242,45,0.28);
+      overflow: hidden;
+      animation: streamWiggle 0.8s ease-in-out infinite alternate;
+      z-index: 3;
+    }
+
+    .beer-stream::after {
+      content: "";
+      position: absolute;
+      inset: -80px 0;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          transparent 0 18px,
+          rgba(255,255,255,0.35) 18px 25px,
+          transparent 25px 40px
+        );
+      animation: streamFlow 0.7s linear infinite;
+    }
+
+    @keyframes streamFlow {
+      to { transform: translateY(80px); }
+    }
+
+    @keyframes streamWiggle {
+      from { transform: translateX(-2px) rotate(1deg); }
+      to { transform: translateX(3px) rotate(-1deg); }
+    }
+
+    .glass {
+      position: absolute;
+      bottom: 0;
+      left: 39px;
+      width: 230px;
+      height: 330px;
+      border-radius: 24px 24px 56px 56px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.24), rgba(255,255,255,0.04) 26%, rgba(255,255,255,0.17) 76%, rgba(255,255,255,0.32));
+      border: 3px solid rgba(255,255,255,0.4);
+      box-shadow:
+        inset 0 0 28px rgba(255,255,255,0.18),
+        0 25px 55px rgba(0,0,0,0.5),
+        0 0 34px rgba(245,166,35,0.24);
+      overflow: hidden;
+      transform: skewX(-4deg);
+    }
+
+    .glass::before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: 24px;
+      width: 30px;
+      height: 230px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.5), transparent);
+      opacity: 0.55;
+      z-index: 5;
+    }
+
+    .beer-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 72%;
+      background:
+        radial-gradient(circle at 35% 20%, rgba(255,255,255,0.34), transparent 10%),
+        linear-gradient(180deg, #ffc84a 0%, #f5a623 52%, #b76713 100%);
+      animation: beerRise 4.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes beerRise {
+      from { height: 58%; }
+      to { height: 74%; }
+    }
+
+    .foam {
+      position: absolute;
+      left: -12px;
+      right: -12px;
+      top: 58px;
+      height: 72px;
+      border-radius: 0 0 50% 50%;
+      background:
+        radial-gradient(circle at 20% 25%, #fff 0 14px, transparent 15px),
+        radial-gradient(circle at 42% 12%, #fff8d6 0 20px, transparent 21px),
+        radial-gradient(circle at 66% 32%, #fff 0 17px, transparent 18px),
+        radial-gradient(circle at 82% 18%, #fff3b8 0 14px, transparent 15px),
+        linear-gradient(180deg, #fff7cf, #f4d885);
+      z-index: 3;
+      animation: foamBounce 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes foamBounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-7px); }
+    }
+
+    .bubbles {
+      position: absolute;
+      inset: 118px 24px 30px 24px;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -30px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.55);
+      animation: bubbleUp var(--speed) linear infinite;
+      left: var(--left);
+      animation-delay: var(--delay);
+    }
+
+    @keyframes bubbleUp {
+      from {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      10% { opacity: 0.9; }
+      to {
+        transform: translateY(-270px) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    .pour-caption {
+      position: absolute;
+      bottom: 24px;
+      right: 4px;
+      z-index: 3;
+      background: rgba(0,0,0,0.78);
+      border: 1px solid rgba(255,242,45,0.5);
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow-yellow);
+      transform: rotate(-3deg);
+    }
+
+    .pour-caption strong {
+      display: block;
+      color: var(--yellow);
+      font-family: var(--font-display);
+      letter-spacing: 0.08em;
+      font-size: 1.28rem;
+      text-transform: uppercase;
+    }
+
+    .pour-caption span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: -34px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .stat-card {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 42px rgba(0,0,0,0.28);
+      backdrop-filter: blur(12px);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      color: var(--yellow);
+      line-height: 1;
+    }
+
+    .stat-card span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 0.11em;
+    }
+
+    .marquee-wall {
+      background:
+        linear-gradient(90deg, rgba(238,47,36,0.22), rgba(255,242,45,0.08), rgba(238,47,36,0.22)),
+        #0b0b0b;
+      border-block: 1px solid var(--border);
+      overflow: hidden;
+      padding: 20px 0;
+    }
+
+    .marquee-big {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 34s linear infinite;
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 6vw, 6rem);
+      line-height: 1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,242,45,0.78);
+      text-shadow: 0 0 20px rgba(255,242,45,0.1);
+    }
+
+    .marquee-big span {
+      padding: 0 28px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .feature-card {
+      position: relative;
+      min-height: 520px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.42);
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.78)),
+        url("newbys-stage.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .feature-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,242,45,0.22), transparent 28%),
+        radial-gradient(circle at 80% 50%, rgba(238,47,36,0.24), transparent 34%);
+    }
+
+    .feature-card-content {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: 26px;
+      z-index: 2;
+      padding: 24px;
+      border-radius: 22px;
+      background: rgba(0,0,0,0.68);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-card-content h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .feature-card-content p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .story-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .story-item {
+      padding: 24px;
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(238,47,36,0.14), rgba(255,255,255,0.05));
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 42px rgba(0,0,0,0.25);
+    }
+
+    .story-item h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .story-item p {
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 10px 0 0;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .event-card {
+      position: relative;
+      min-height: 360px;
+      padding: 22px;
+      border-radius: 24px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.85)),
+        var(--event-bg, linear-gradient(135deg, #301, #111));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-8px) rotate(var(--tilt, 0deg));
+      box-shadow: 0 35px 75px rgba(0,0,0,0.5), var(--shadow-red);
+    }
+
+    .event-card::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px dashed rgba(255,255,255,0.2);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .event-date {
+      display: inline-grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      background: var(--yellow);
+      color: #000;
+      font-weight: 950;
+      text-align: center;
+      text-transform: uppercase;
+      line-height: 1;
+      box-shadow: var(--shadow-yellow);
+    }
+
+    .event-date strong {
+      display: block;
+      font-size: 1.8rem;
+      font-family: var(--font-display);
+    }
+
+    .event-date span {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+    }
+
+    .event-card h3 {
+      margin: 90px 0 0;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: 2.4rem;
+      line-height: 0.95;
+      letter-spacing: 0.04em;
+    }
+
+    .event-card p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .event-meta {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--yellow);
+      font-weight: 950;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.09em;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--yellow);
+      color: #000;
+      border-color: var(--yellow);
+      box-shadow: var(--shadow-yellow);
+    }
+
+    .menu-layout {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .menu-feature {
+      position: sticky;
+      top: 112px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(238,47,36,0.2), rgba(0,0,0,0.78)),
+        url("newbys-food.jpg");
+      background-size: cover;
+      background-position: center;
+      min-height: 500px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.38);
+    }
+
+    .menu-feature-inner {
+      position: absolute;
+      inset: auto 22px 22px 22px;
+      background: rgba(0,0,0,0.74);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 22px;
+      padding: 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .menu-feature-inner h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--yellow);
+      font-size: 3rem;
+      text-transform: uppercase;
+      line-height: 0.95;
+    }
+
+    .menu-feature-inner p {
+      color: var(--muted);
+      margin: 12px 0 0;
+      line-height: 1.6;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .menu-item {
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.045));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      min-height: 150px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,242,45,0.45);
+    }
+
+    .menu-item::before {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      right: -58px;
+      top: -58px;
+      background: rgba(238,47,36,0.18);
+    }
+
+    .menu-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+      position: relative;
+      z-index: 2;
+    }
+
+    .menu-item h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 1;
+      font-size: 1.65rem;
+      letter-spacing: 0.04em;
+    }
+
+    .menu-price {
+      color: var(--yellow);
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .menu-item p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.95rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .menu-tag {
+      display: inline-flex;
+      margin-top: 12px;
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: rgba(255,242,45,0.12);
+      color: var(--yellow);
+      border: 1px solid rgba(255,242,45,0.25);
+      font-size: 0.68rem;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      position: relative;
+      z-index: 2;
+    }
+
+    .beer-section {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(245,166,35,0.16), transparent 30rem),
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(238,47,36,0.08));
+      border-block: 1px solid var(--border);
+    }
+
+    .tap-wall {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .tap-card {
+      border-radius: 24px;
+      min-height: 260px;
+      padding: 20px;
+      background:
+        linear-gradient(180deg, rgba(245,166,35,0.17), rgba(0,0,0,0.78)),
+        radial-gradient(circle at top, rgba(255,242,45,0.22), transparent 55%);
+      border: 1px solid rgba(255,242,45,0.22);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tap-card::before {
+      content: "";
+      position: absolute;
+      width: 70px;
+      height: 180px;
+      background:
+        linear-gradient(90deg, #1b1b1b, #4d4d4d, #101010);
+      left: 50%;
+      top: -75px;
+      transform: translateX(-50%);
+      border-radius: 18px;
+      opacity: 0.95;
+    }
+
+    .tap-card::after {
+      content: "";
+      position: absolute;
+      width: 94px;
+      height: 34px;
+      border-radius: 999px;
+      left: 50%;
+      top: 54px;
+      transform: translateX(-50%);
+      background: var(--red);
+      border: 2px solid var(--yellow);
+      box-shadow: var(--shadow-red);
+    }
+
+    .tap-card-content {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      z-index: 2;
+    }
+
+    .tap-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 1;
+      font-size: 2rem;
+    }
+
+    .tap-card p {
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 10px 0 0;
+    }
+
+    .abv {
+      display: inline-flex;
+      margin-top: 12px;
+      color: #000;
+      background: var(--yellow);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 950;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .cocktail-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .cocktail-panel {
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(135deg, rgba(238,47,36,0.18), rgba(255,255,255,0.05));
+      padding: 26px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.3);
+    }
+
+    .cocktail-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .shot-board {
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255,242,45,0.24);
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.85)),
+        url("newbys-beer.jpg");
+      background-size: cover;
+      background-position: center;
+      padding: 26px;
+      min-height: 480px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.4);
+    }
+
+    .shot-board::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 22px;
+      border: 2px solid rgba(255,242,45,0.24);
+      pointer-events: none;
+    }
+
+    .shot-board h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5vw, 5.2rem);
+      text-transform: uppercase;
+      line-height: 0.9;
+      color: var(--yellow);
+      text-shadow: var(--shadow-yellow);
+      position: relative;
+      z-index: 2;
+    }
+
+    .shot-board p {
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 430px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .legacy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .legacy-card {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      min-height: 260px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 55px rgba(0,0,0,0.25);
+    }
+
+    .legacy-number {
+      position: absolute;
+      right: 16px;
+      top: 8px;
+      font-family: var(--font-display);
+      font-size: 6rem;
+      color: rgba(255,242,45,0.12);
+      line-height: 1;
+    }
+
+    .legacy-card h3 {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .legacy-card p {
+      position: relative;
+      z-index: 2;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 14px 0 0;
+    }
+
+    .game-day {
+      background:
+        linear-gradient(180deg, rgba(13,86,48,0.84), rgba(2,20,11,0.92)),
+        url("newbys-game-day.jpg");
+      background-size: cover;
+      background-position: center;
+      border-block: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+    }
+
+    .game-card {
+      border-radius: 24px;
+      padding: 26px;
+      background: rgba(0,0,0,0.52);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 22px 55px rgba(0,0,0,0.35);
+    }
+
+    .game-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .game-card p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 12px 0 0;
+    }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .booking-card {
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(135deg, rgba(238,47,36,0.18), rgba(255,255,255,0.05));
+      padding: 28px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.32);
+    }
+
+    .booking-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 3.2rem;
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .booking-card p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .booking-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .booking-list div {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(0,0,0,0.34);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+    }
+
+    .booking-list strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+    }
+
+    .form-card {
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255,242,45,0.22);
+      background: rgba(0,0,0,0.44);
+      padding: 28px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.36);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: var(--yellow);
+      font-weight: 950;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.11em;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.07);
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(255,242,45,0.65);
+      box-shadow: var(--shadow-yellow);
+    }
+
+    select option {
+      background: #111;
+      color: #fff;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1fr;
+      grid-auto-rows: 220px;
+      gap: 14px;
+    }
+
+    .gallery-item {
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(238,47,36,0.3), rgba(255,242,45,0.12)),
+        #161616;
+      position: relative;
+      box-shadow: 0 20px 52px rgba(0,0,0,0.28);
+    }
+
+    .gallery-item.tall {
+      grid-row: span 2;
+    }
+
+    .gallery-item.wide {
+      grid-column: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.82;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+      opacity: 1;
+    }
+
+    .gallery-placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      font-family: var(--font-display);
+      color: var(--yellow);
+      font-size: 2rem;
+      text-transform: uppercase;
+      line-height: 0.95;
+    }
+
+    .location-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .location-card,
+    .hours-card {
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.035));
+      padding: 28px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.28);
+    }
+
+    .location-card h3,
+    .hours-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      color: var(--yellow);
+      font-size: 3rem;
+      line-height: 0.95;
+    }
+
+    .address {
+      margin: 18px 0 0;
+      color: #fff;
+      font-size: 1.2rem;
+      line-height: 1.5;
+      font-weight: 800;
+    }
+
+    .muted {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .map-box {
+      margin-top: 22px;
+      min-height: 300px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.14);
+      background:
+        linear-gradient(135deg, rgba(238,47,36,0.32), rgba(255,242,45,0.12)),
+        #111;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 28px;
+    }
+
+    .map-box strong {
+      font-family: var(--font-display);
+      font-size: 3.4rem;
+      line-height: 0.92;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .hours-list {
+      margin-top: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted);
+    }
+
+    .hours-row strong {
+      color: #fff;
+    }
+
+    .site-footer {
+      padding: 58px 0 34px;
+      border-top: 1px solid var(--border);
+      background: #030303;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 0.9fr;
+      gap: 28px;
+    }
+
+    .footer-logo-line {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-logo-line h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: 2.4rem;
+      line-height: 1;
+    }
+
+    .footer-col p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .footer-col h3 {
+      margin: 0 0 16px;
+      color: var(--yellow);
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: 1.8rem;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      font-weight: 800;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--yellow);
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      display: inline-grid;
+      place-items: center;
+      min-width: 46px;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border);
+      color: var(--yellow);
+      font-weight: 950;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .socials a:hover {
+      transform: translateY(-3px);
+      background: rgba(255,242,45,0.12);
+    }
+
+    .disclaimer {
+      margin-top: 34px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: var(--gray);
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .split,
+      .menu-layout,
+      .cocktail-grid,
+      .booking-layout,
+      .location-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-feature {
+        min-height: 520px;
+      }
+
+      .menu-feature {
+        position: relative;
+        top: auto;
+        min-height: 390px;
+      }
+
+      .stats-row,
+      .tap-wall,
+      .legacy-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .events-grid,
+      .game-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-actions .btn {
+        display: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav {
+        min-height: 74px;
+      }
+
+      .mobile-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: calc(100% + 10px);
+        display: none;
+        padding: 18px;
+        border-radius: 22px;
+        background: rgba(5,5,5,0.96);
+        border: 1px solid var(--border);
+        box-shadow: 0 24px 70px rgba(0,0,0,0.46);
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px 10px;
+      }
+
+      .hero {
+        padding-top: 56px;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.5rem, 17vw, 6.5rem);
+      }
+
+      .countdown-card {
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+      }
+
+      .hero-feature {
+        min-height: 470px;
+      }
+
+      .neon-ring {
+        width: 390px;
+        height: 390px;
+      }
+
+      .pour-scene {
+        transform: scale(0.82) rotateY(-13deg) rotateX(6deg);
+      }
+
+      .stats-row,
+      .menu-grid,
+      .tap-wall,
+      .legacy-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 260px;
+      }
+
+      .gallery-item.tall,
+      .gallery-item.wide {
+        grid-row: span 1;
+        grid-column: span 1;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 22px, var(--max));
+      }
+
+      .brand-text {
+        display: none;
+      }
+
+      .hero-badge {
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .event-card {
+        transform: none;
+      }
+
+      .event-card:hover {
+        transform: translateY(-6px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-strip" aria-label="Announcement ticker">
+    <div class="ticker">
+      <span>Newby’s Memphis</span>
+      <span>Highland Strip</span>
+      <span>Cold Beer</span>
+      <span>Live Music</span>
+      <span>Game Day</span>
+      <span>Bar Food</span>
+      <span>Late Nights</span>
+      <span>Reopening Soon</span>
+
+      <span>Newby’s Memphis</span>
+      <span>Highland Strip</span>
+      <span>Cold Beer</span>
+      <span>Live Music</span>
+      <span>Game Day</span>
+      <span>Bar Food</span>
+      <span>Late Nights</span>
+      <span>Reopening Soon</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Newby's Home">
+          <div class="brand-logo">
+            <img src="newbys-logo.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="fallback-n">N</span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Newby’s</span>
+            <span class="brand-sub">Memphis • Highland</span>
+          </div>
+        </a>
+
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#about">Story</a>
+          <a href="#events">Events</a>
+          <a href="#food">Food</a>
+          <a href="#beer">Beer</a>
+          <a href="#cocktails">Drinks</a>
+          <a href="#booking">Booking</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#location">Visit</a>
+        </div>
+
+        <div class="nav-actions">
+          <a class="btn btn-primary" href="#booking">Book Event</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            Reopening Soon on Highland
+          </div>
+
+          <h1>
+            Newby’s<br>
+            <span class="line-yellow">Is Back</span>
+          </h1>
+
+          <p class="hero-copy">
+            Cold beer, loud music, game-day energy, late-night food, and the kind of Memphis memories that never really leave the Highland Strip.
+          </p>
+
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#food">View Menus</a>
+            <a class="btn btn-red" href="#events">Upcoming Events</a>
+            <a class="btn btn-ghost" href="#location">Find Us</a>
+          </div>
+
+          <div class="countdown-card" aria-label="Countdown to reopening">
+            <div class="time-box">
+              <strong id="days">00</strong>
+              <span>Days</span>
+            </div>
+            <div class="time-box">
+              <strong id="hours">00</strong>
+              <span>Hours</span>
+            </div>
+            <div class="time-box">
+              <strong id="minutes">00</strong>
+              <span>Minutes</span>
+            </div>
+            <div class="time-box">
+              <strong id="seconds">00</strong>
+              <span>Seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-feature reveal" aria-label="Animated beer pour">
+          <div class="neon-ring"></div>
+
+          <div class="pour-scene">
+            <div class="tap"></div>
+            <div class="beer-stream"></div>
+
+            <div class="glass">
+              <div class="foam"></div>
+              <div class="beer-fill"></div>
+              <div class="bubbles">
+                <span class="bubble" style="--left: 10%; --speed: 3.2s; --delay: 0s;"></span>
+                <span class="bubble" style="--left: 24%; --speed: 2.8s; --delay: .4s;"></span>
+                <span class="bubble" style="--left: 38%; --speed: 3.7s; --delay: .9s;"></span>
+                <span class="bubble" style="--left: 50%; --speed: 2.6s; --delay: .2s;"></span>
+                <span class="bubble" style="--left: 63%; --speed: 3.4s; --delay: .7s;"></span>
+                <span class="bubble" style="--left: 78%; --speed: 3s; --delay: 1.1s;"></span>
+                <span class="bubble" style="--left: 88%; --speed: 4s; --delay: .5s;"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pour-caption">
+            <strong>Now Pouring</strong>
+            <span>Highland energy loading...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="stats-row reveal">
+        <div class="stat-card">
+          <strong>1975</strong>
+          <span>Memphis Roots</span>
+        </div>
+        <div class="stat-card">
+          <strong>539</strong>
+          <span>S. Highland St.</span>
+        </div>
+        <div class="stat-card">
+          <strong>Live</strong>
+          <span>Music & Events</span>
+        </div>
+        <div class="stat-card">
+          <strong>Game</strong>
+          <span>Day Ready</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="marquee-wall" aria-hidden="true">
+      <div class="marquee-big">
+        <span>Cold Beer • Live Music • Wings • Pizza • Memphis • Highland Strip •</span>
+        <span>Cold Beer • Live Music • Wings • Pizza • Memphis • Highland Strip •</span>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container split">
+        <div class="feature-card reveal">
+          <div class="feature-card-content">
+            <h3>The College Bar You Never Graduate From</h3>
+            <p>
+              A Memphis classic with a new spark — built for regulars, students, alumni, music fans, game-day crowds, and late-night legends.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-stack reveal">
+          <div class="section-heading">
+            <span class="eyebrow">The Return</span>
+            <h2>Same Spirit. <span class="highlight">New Energy.</span></h2>
+            <p>
+              This site is designed to feel like Newby’s before you even walk in: neon glow, beer pour motion, flyer-wall events, music venue energy, and a menu layout that feels like a real bar tab.
+            </p>
+          </div>
+
+          <div class="story-item">
+            <h3>Highland Strip Energy</h3>
+            <p>
+              Built around the feeling of the Strip — casual, loud, nostalgic, local, and always ready for one more round.
+            </p>
+          </div>
+
+          <div class="story-item">
+            <h3>Food, Beer, Music</h3>
+            <p>
+              Wings, sandwiches, pizza, draft beer, cocktails, specials, live music, private events, game days, and reopening announcements all in one place.
+            </p>
+          </div>
+
+          <div class="story-item">
+            <h3>Static but Easy to Update</h3>
+            <p>
+              The food menu, beer list, cocktails, and event cards are controlled by simple JavaScript arrays near the bottom of this file.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="events">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">Upcoming</span>
+          <h2>Events on <span class="highlight">Highland</span></h2>
+          <p>
+            Use these cards for reopening week, live bands, DJs, game-day watch parties, karaoke, trivia, patio nights, and private events.
+          </p>
+        </div>
+
+        <div class="events-grid reveal" id="eventsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="food">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Menu</span>
+          <h2>Food That Feels Like <span class="highlight">Newby’s</span></h2>
+          <p>
+            Menu items below are structured as placeholders based on available Newby’s references and bar-food style. Confirm final items and pricing before publishing.
+          </p>
+        </div>
+
+        <div class="menu-layout">
+          <aside class="menu-feature reveal">
+            <div class="menu-feature-inner">
+              <h3>Bar Food, Built Right</h3>
+              <p>
+                Wings, sandwiches, pizza, fried favorites, shareables, and legacy menu callouts. Perfect for game day, late nights, and pre-show food.
+              </p>
+            </div>
+          </aside>
+
+          <div class="reveal">
+            <div class="tabs" id="foodTabs"></div>
+            <div class="menu-grid" id="foodMenuGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section beer-section" id="beer">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">On Tap</span>
+          <h2>Beer Menu <span class="highlight">Coming Alive</span></h2>
+          <p>
+            Add confirmed drafts, bottles, cans, local Memphis beers, domestics, imports, and rotating taps here. The tap cards are made to feel like a beer wall.
+          </p>
+        </div>
+
+        <div class="tap-wall reveal" id="beerGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="cocktails">
+      <div class="container">
+        <div class="cocktail-grid">
+          <div class="cocktail-panel reveal">
+            <div class="section-heading">
+              <span class="eyebrow">Drinks</span>
+              <h2>Cocktails, Shots & <span class="highlight">Specials</span></h2>
+              <p>
+                This section is perfect for signature drinks, game-day specials, brunch cocktails, happy hour, shot specials, and seasonal drinks.
+              </p>
+            </div>
+
+            <div class="tabs" id="drinkTabs"></div>
+            <div class="cocktail-list" id="drinkList"></div>
+          </div>
+
+          <div class="shot-board reveal">
+            <h3>Ask About<br>Tonight’s<br>Special</h3>
+            <p>
+              Keep this panel flexible. It can promote a reopening special, game-day bucket deal, happy hour, karaoke night, or a featured Memphis cocktail.
+            </p>
+            <a class="btn btn-primary" href="#location">Visit Newby’s</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="legacy">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">Favorites</span>
+          <h2>Legacy <span class="highlight">Newby’s</span> Favorites</h2>
+          <p>
+            Use this section to highlight the menu items and experiences people remember. It gives the site a nostalgic Memphis feel.
+          </p>
+        </div>
+
+        <div class="legacy-grid reveal">
+          <div class="legacy-card">
+            <div class="legacy-number">01</div>
+            <h3>Marinated Chicken Sandwich</h3>
+            <p>A classic-style menu callout for one of the most remembered Newby’s favorites.</p>
+          </div>
+
+          <div class="legacy-card">
+            <div class="legacy-number">02</div>
+            <h3>Willy’s Chili</h3>
+            <p>Perfect as a legacy favorite, bar-food staple, or seasonal feature.</p>
+          </div>
+
+          <div class="legacy-card">
+            <div class="legacy-number">03</div>
+            <h3>Ribeye Sandwich</h3>
+            <p>A bold sandwich card for the old-school bar menu crowd.</p>
+          </div>
+
+          <div class="legacy-card">
+            <div class="legacy-number">04</div>
+            <h3>Wings & Pizza</h3>
+            <p>Game-day essentials that should always be easy to find on the site.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section game-day" id="gameday">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">Game Day</span>
+          <h2>Tigers, Grizzlies, Football & <span class="highlight">Big Screens</span></h2>
+          <p>
+            This section gives the site a sports-bar feel without losing the music venue personality.
+          </p>
+        </div>
+
+        <div class="game-grid reveal">
+          <div class="game-card">
+            <h3>Watch Parties</h3>
+            <p>Promote Memphis games, college football Saturdays, March Madness, Grizzlies nights, and major events.</p>
+          </div>
+
+          <div class="game-card">
+            <h3>Beer Buckets</h3>
+            <p>Use this card for confirmed game-day drink specials, domestic buckets, draft features, or rotating deals.</p>
+          </div>
+
+          <div class="game-card">
+            <h3>Wings & Pizza</h3>
+            <p>Push food combos and shareables that make sense for groups, patio tables, and late-night crowds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="container">
+        <div class="booking-layout">
+          <div class="booking-card reveal">
+            <span class="eyebrow">Booking</span>
+            <h3>Bring the Night to Newby’s</h3>
+            <p>
+              Use this for live music booking, DJs, private parties, fundraisers, alumni events, watch parties, and brand events.
+            </p>
+
+            <div class="booking-list">
+              <div>
+                <strong>Live Music</strong>
+                Bands, acoustic nights, local artists, album releases, and showcase events.
+              </div>
+
+              <div>
+                <strong>Private Events</strong>
+                Birthdays, reunions, college groups, company parties, and alumni nights.
+              </div>
+
+              <div>
+                <strong>Game Day Groups</strong>
+                Reserve space for watch parties, team meetups, fantasy drafts, or tournament nights.
+              </div>
+            </div>
+          </div>
+
+          <form class="form-card reveal" action="https://formsubmit.co/YOUR-EMAIL-HERE" method="POST">
+            <input type="hidden" name="_subject" value="New Newby's Website Inquiry">
+            <input type="hidden" name="_template" value="table">
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="name">Name</label>
+                <input id="name" name="Name" type="text" placeholder="Your name" required>
+              </div>
+
+              <div class="form-field">
+                <label for="email">Email</label>
+                <input id="email" name="Email" type="email" placeholder="you@email.com" required>
+              </div>
+
+              <div class="form-field">
+                <label for="phone">Phone</label>
+                <input id="phone" name="Phone" type="tel" placeholder="Phone number">
+              </div>
+
+              <div class="form-field">
+                <label for="type">Inquiry Type</label>
+                <select id="type" name="Inquiry Type" required>
+                  <option value="">Choose one</option>
+                  <option>Live Music Booking</option>
+                  <option>Private Party</option>
+                  <option>Game Day Event</option>
+                  <option>General Question</option>
+                  <option>Vendor / Partnership</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="date">Preferred Date</label>
+                <input id="date" name="Preferred Date" type="date">
+              </div>
+
+              <div class="form-field">
+                <label for="guests">Estimated Guests</label>
+                <input id="guests" name="Estimated Guests" type="text" placeholder="Example: 25-40">
+              </div>
+
+              <div class="form-field full">
+                <label for="message">Message</label>
+                <textarea id="message" name="Message" placeholder="Tell us what you have in mind..." required></textarea>
+              </div>
+
+              <div class="form-field full">
+                <button class="btn btn-primary" type="submit">Send Inquiry</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="gallery">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">Photos</span>
+          <h2>Memphis Nights, <span class="highlight">Newby’s Lights</span></h2>
+          <p>
+            Replace these with real images from the bar, stage, patio, food, drinks, and reopening night.
+          </p>
+        </div>
+
+        <div class="gallery-grid reveal">
+          <div class="gallery-item tall">
+            <img src="gallery-1.jpg" alt="Newby's crowd" onerror="this.style.display='none';">
+            <div class="gallery-placeholder">Live Music</div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="gallery-2.jpg" alt="Newby's drinks" onerror="this.style.display='none';">
+            <div class="gallery-placeholder">Cold Beer</div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="gallery-3.jpg" alt="Newby's food" onerror="this.style.display='none';">
+            <div class="gallery-placeholder">Bar Food</div>
+          </div>
+
+          <div class="gallery-item wide">
+            <img src="gallery-4.jpg" alt="Newby's patio" onerror="this.style.display='none';">
+            <div class="gallery-placeholder">Highland Strip</div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="gallery-5.jpg" alt="Newby's game day" onerror="this.style.display='none';">
+            <div class="gallery-placeholder">Game Day</div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="gallery-6.jpg" alt="Newby's late night" onerror="this.style.display='none';">
+            <div class="gallery-placeholder">Late Nights</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="location">
+      <div class="container">
+        <div class="location-layout">
+          <div class="location-card reveal">
+            <span class="eyebrow">Visit</span>
+            <h3>Find Us on Highland</h3>
+
+            <p class="address">
+              Newby’s Memphis<br>
+              539 S. Highland St.<br>
+              Memphis, TN 38111
+            </p>
+
+            <p class="muted">
+              Located on the Highland Strip near the University of Memphis. Add verified parking notes, patio details, and reopening information here.
+            </p>
+
+            <div class="map-box">
+              <div>
+                <strong>Map Embed<br>Goes Here</strong>
+                <p class="muted">
+                  Replace this box with a Google Maps iframe when ready.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hours-card reveal">
+            <span class="eyebrow">Hours</span>
+            <h3>Reopening Hours Coming Soon</h3>
+
+            <p class="muted">
+              Keep this section flexible until final operating hours are confirmed.
+            </p>
+
+            <div class="hours-list">
+              <div class="hours-row">
+                <strong>Monday</strong>
+                <span>Coming Soon</span>
+              </div>
+              <div class="hours-row">
+                <strong>Tuesday</strong>
+                <span>Coming Soon</span>
+              </div>
+              <div class="hours-row">
+                <strong>Wednesday</strong>
+                <span>Coming Soon</span>
+              </div>
+              <div class="hours-row">
+                <strong>Thursday</strong>
+                <span>Coming Soon</span>
+              </div>
+              <div class="hours-row">
+                <strong>Friday</strong>
+                <span>Coming Soon</span>
+              </div>
+              <div class="hours-row">
+                <strong>Saturday</strong>
+                <span>Coming Soon</span>
+              </div>
+              <div class="hours-row">
+                <strong>Sunday</strong>
+                <span>Coming Soon</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 24px;">
+              <a class="btn btn-red" href="#booking">Contact Newby’s</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo-line">
+            <div class="brand-logo">
+              <img src="newbys-logo.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="fallback-n">N</span>
+            </div>
+            <h2>Newby’s Memphis</h2>
+          </div>
+          <p>
+            A Highland Strip classic returning with cold beer, food, music, sports, and Memphis nightlife energy.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <div class="footer-links">
+            <a href="#events">Upcoming Events</a>
+            <a href="#food">Food Menu</a>
+            <a href="#beer">Beer Menu</a>
+            <a href="#cocktails">Cocktails & Specials</a>
+            <a href="#booking">Booking Inquiry</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Connect</h3>
+          <div class="socials">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="TikTok">TT</a>
+            <a href="tel:+19015551234" aria-label="Phone">Call</a>
+          </div>
+          <p>
+            Replace these links with Newby’s official social media pages and phone number.
+          </p>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        Website draft concept. Menu items, prices, hours, specials, events, and reopening details should be verified by Newby’s before publishing. Alcohol content should follow all local laws and responsible service guidelines.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /*
+      ============================================================
+      NEWBY'S STATIC WEBSITE SETTINGS
+      ============================================================
+
+      This entire site can run as one file.
+
+      To update the content:
+      1. Edit the arrays below.
+      2. Save the file.
+      3. Refresh the website.
+
+      Important:
+      - Confirm all menu items, prices, hours, events, and drink specials
+        with Newby's before publishing.
+      - Replace YOUR-EMAIL-HERE in the form action with the real email.
+      - Replace social media links in the footer.
+      - Replace image files with real Newby's photos.
+    */
+
+    const REOPENING_DATE = "2026-06-01T18:00:00";
+
+    const upcomingEvents = [
+      {
+        month: "Soon",
+        day: "01",
+        title: "Reopening Night",
+        description: "Doors open, music up, beer pouring, and Highland Strip memories back in motion.",
+        time: "Details TBA",
+        tag: "Reopening",
+        tilt: "-1.5deg",
+        background: "linear-gradient(135deg, rgba(238,47,36,.82), rgba(0,0,0,.86)), url('newbys-crowd.jpg')"
+      },
+      {
+        month: "Fri",
+        day: "Live",
+        title: "Live Music Fridays",
+        description: "Local bands, loud nights, and the kind of room that feels better when the crowd sings along.",
+        time: "Lineup TBA",
+        tag: "Music",
+        tilt: "1deg",
+        background: "linear-gradient(135deg, rgba(255,242,45,.2), rgba(238,47,36,.7)), url('newbys-stage.jpg')"
+      },
+      {
+        month: "Sat",
+        day: "Game",
+        title: "Game Day Watch Party",
+        description: "Big screens, cold beer, wings, pizza, and Memphis sports energy all day long.",
+        time: "Schedule TBA",
+        tag: "Sports",
+        tilt: "-.7deg",
+        background: "linear-gradient(135deg, rgba(13,86,48,.75), rgba(0,0,0,.88)), url('newbys-game-day.jpg')"
+      }
+    ];
+
+    const foodMenus = {
+      "Starters": [
+        {
+          name: "Loaded Tots",
+          price: "TBA",
+          description: "Crispy tots loaded bar-style with cheese, toppings, and sauce options.",
+          tag: "Shareable"
+        },
+        {
+          name: "Fried Pickles",
+          price: "TBA",
+          description: "A crunchy bar favorite built for ranch dipping and table sharing.",
+          tag: "Bar Classic"
+        },
+        {
+          name: "Portabella Fries",
+          price: "TBA",
+          description: "A legacy-style favorite with crispy edges and a rich mushroom bite.",
+          tag: "Legacy Favorite"
+        },
+        {
+          name: "Onion Ring Tower",
+          price: "TBA",
+          description: "Stacked high and made for the table before the main round hits.",
+          tag: "Shareable"
+        }
+      ],
+      "Wings": [
+        {
+          name: "Newby’s Wings",
+          price: "TBA",
+          description: "Classic bar wings with rotating sauces and game-day energy.",
+          tag: "Game Day"
+        },
+        {
+          name: "Buffalo Wings",
+          price: "TBA",
+          description: "Traditional heat, cold beer, and plenty of napkins.",
+          tag: "Classic"
+        },
+        {
+          name: "Sweet BBQ Wings",
+          price: "TBA",
+          description: "Smoky, sweet, sticky, and built for a full table.",
+          tag: "Crowd Favorite"
+        },
+        {
+          name: "Golden Honey Wings",
+          price: "TBA",
+          description: "A sweet and tangy wing option inspired by old-school bar sauce flavor.",
+          tag: "Signature Style"
+        }
+      ],
+      "Sandwiches": [
+        {
+          name: "Marinated Chicken Sandwich",
+          price: "TBA",
+          description: "A Newby’s-style legacy favorite with marinated chicken and classic bar-sandwich energy.",
+          tag: "Legacy Favorite"
+        },
+        {
+          name: "Ribeye Sandwich",
+          price: "TBA",
+          description: "A bold steak sandwich made for hungry nights on Highland.",
+          tag: "Fan Favorite"
+        },
+        {
+          name: "Texas Toast Grilled Cheese",
+          price: "TBA",
+          description: "Simple, buttery, toasted, and ready to pair with chili or fries.",
+          tag: "Comfort Food"
+        },
+        {
+          name: "Triple Bypass Sandwich",
+          price: "TBA",
+          description: "A big, indulgent sandwich card made for the legacy menu section.",
+          tag: "Big Appetite"
+        }
+      ],
+      "Pizza": [
+        {
+          name: "Cheese Pizza",
+          price: "TBA",
+          description: "The easy classic for late nights, groups, and game day tables.",
+          tag: "Classic"
+        },
+        {
+          name: "BBQ Chicken Pizza",
+          price: "TBA",
+          description: "Sweet BBQ flavor with chicken and melted cheese.",
+          tag: "House Style"
+        },
+        {
+          name: "Buffalo Chicken Pizza",
+          price: "TBA",
+          description: "Buffalo flavor on a pizza made for beer and sports nights.",
+          tag: "Spicy"
+        },
+        {
+          name: "Meat Head Pizza",
+          price: "TBA",
+          description: "A stacked meat-lover style pizza for sharing.",
+          tag: "Shareable"
+        }
+      ],
+      "Late Night": [
+        {
+          name: "Willy’s Chili",
+          price: "TBA",
+          description: "A legacy-style chili feature for cold nights, game days, and regulars.",
+          tag: "Legacy Favorite"
+        },
+        {
+          name: "Chili Cheese Tots",
+          price: "TBA",
+          description: "Crispy tots covered in chili and cheese.",
+          tag: "Late Night"
+        },
+        {
+          name: "Chicken Tenders",
+          price: "TBA",
+          description: "Crispy chicken tenders with dipping sauce options.",
+          tag: "Classic"
+        },
+        {
+          name: "Hot Fudge Brownie",
+          price: "TBA",
+          description: "A sweet finish after wings, pizza, or a long night.",
+          tag: "Dessert"
+        }
+      ]
+    };
+
+    const beerList = [
+      {
+        name: "Local Drafts",
+        description: "Feature Memphis and regional breweries once the confirmed tap list is ready.",
+        abv: "Rotating"
+      },
+      {
+        name: "Domestic Taps",
+        description: "Easy-drinking game-day favorites for buckets, pitchers, and full tables.",
+        abv: "TBA"
+      },
+      {
+        name: "Imports",
+        description: "Add confirmed import bottles, cans, and taps here.",
+        abv: "TBA"
+      },
+      {
+        name: "Seasonal Handles",
+        description: "Perfect for limited releases, patio beers, summer pours, and fall taps.",
+        abv: "Rotating"
+      },
+      {
+        name: "Light Beer",
+        description: "A clean section for light beer options once the exact list is confirmed.",
+        abv: "TBA"
+      },
+      {
+        name: "IPA Picks",
+        description: "Use this for hoppy rotating taps, local IPAs, and featured cans.",
+        abv: "TBA"
+      },
+      {
+        name: "Game Day Buckets",
+        description: "A promo-style card for confirmed bucket specials and watch-party deals.",
+        abv: "Special"
+      },
+      {
+        name: "Bottoms Up Pour",
+        description: "A visual callout for the beer-pour experience and fast-service bar energy.",
+        abv: "Feature"
+      }
+    ];
+
+    const drinkMenus = {
+      "Cocktails": [
+        {
+          name: "Newby’s House Margarita",
+          price: "TBA",
+          description: "A clean placeholder for a future house margarita or tequila special.",
+          tag: "House Drink"
+        },
+        {
+          name: "Highland Mule",
+          price: "TBA",
+          description: "A Memphis bar take on a mule-style cocktail.",
+          tag: "Refreshing"
+        },
+        {
+          name: "Memphis Long Island",
+          price: "TBA",
+          description: "A bold late-night cocktail card for the main drink list.",
+          tag: "Late Night"
+        }
+      ],
+      "Shots": [
+        {
+          name: "House Shot",
+          price: "TBA",
+          description: "Use this for the current featured shot special.",
+          tag: "Special"
+        },
+        {
+          name: "Green Tea Shot",
+          price: "TBA",
+          description: "A popular bar shot placeholder until the confirmed list is ready.",
+          tag: "Popular"
+        },
+        {
+          name: "Lemon Drop Shot",
+          price: "TBA",
+          description: "A sweet and easy shot option for groups.",
+          tag: "Group Favorite"
+        }
+      ],
+      "Specials": [
+        {
+          name: "Game Day Special",
+          price: "TBA",
+          description: "Add confirmed wings, pizza, beer, or bucket specials here.",
+          tag: "Game Day"
+        },
+        {
+          name: "Happy Hour",
+          price: "TBA",
+          description: "Add verified happy hour windows, prices, and restrictions here.",
+          tag: "Happy Hour"
+        },
+        {
+          name: "Weekend Brunch Drinks",
+          price: "TBA",
+          description: "Use for mimosas, bloody marys, or patio-day cocktails if confirmed.",
+          tag: "Weekend"
+        }
+      ],
+      "Non-Alcoholic": [
+        {
+          name: "Soda",
+          price: "TBA",
+          description: "Standard soda options for food orders and designated drivers.",
+          tag: "Classic"
+        },
+        {
+          name: "Water",
+          price: "TBA",
+          description: "Still, bottled, or sparkling options can be added here.",
+          tag: "Essential"
+        },
+        {
+          name: "Energy Drink",
+          price: "TBA",
+          description: "Add confirmed options for mixers or non-alcoholic energy drinks.",
+          tag: "Mixer"
+        }
+      ]
+    };
+
+    function renderEvents() {
+      const grid = document.getElementById("eventsGrid");
+
+      grid.innerHTML = upcomingEvents.map(event => `
+        <article class="event-card" style="--tilt:${event.tilt}; --event-bg:${event.background};">
+          <div class="event-date">
+            <div>
+              <strong>${event.day}</strong>
+              <span>${event.month}</span>
+            </div>
+          </div>
+
+          <h3>${event.title}</h3>
+          <p>${event.description}</p>
+
+          <div class="event-meta">
+            <span>${event.time}</span>
+            <span>${event.tag}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderTabs(containerId, dataObject, onClick) {
+      const container = document.getElementById(containerId);
+      const keys = Object.keys(dataObject);
+
+      container.innerHTML = keys.map((key, index) => `
+        <button class="tab-btn ${index === 0 ? "active" : ""}" type="button" data-tab="${key}">
+          ${key}
+        </button>
+      `).join("");
+
+      container.querySelectorAll(".tab-btn").forEach(button => {
+        button.addEventListener("click", () => {
+          container.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+          button.classList.add("active");
+          onClick(button.dataset.tab);
+        });
+      });
+
+      onClick(keys[0]);
+    }
+
+    function renderFoodMenu(category) {
+      const grid = document.getElementById("foodMenuGrid");
+      const items = foodMenus[category] || [];
+
+      grid.innerHTML = items.map(item => `
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <h3>${item.name}</h3>
+            <span class="menu-price">${item.price}</span>
+          </div>
+          <p>${item.description}</p>
+          <span class="menu-tag">${item.tag}</span>
+        </article>
+      `).join("");
+    }
+
+    function renderBeerList() {
+      const grid = document.getElementById("beerGrid");
+
+      grid.innerHTML = beerList.map(beer => `
+        <article class="tap-card">
+          <div class="tap-card-content">
+            <h3>${beer.name}</h3>
+            <p>${beer.description}</p>
+            <span class="abv">${beer.abv}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderDrinkMenu(category) {
+      const list = document.getElementById("drinkList");
+      const items = drinkMenus[category] || [];
+
+      list.innerHTML = items.map(item => `
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <h3>${item.name}</h3>
+            <span class="menu-price">${item.price}</span>
+          </div>
+          <p>${item.description}</p>
+          <span class="menu-tag">${item.tag}</span>
+        </article>
+      `).join("");
+    }
+
+    function startCountdown() {
+      const target = new Date(REOPENING_DATE).getTime();
+
+      const dayEl = document.getElementById("days");
+      const hourEl = document.getElementById("hours");
+      const minuteEl = document.getElementById("minutes");
+      const secondEl = document.getElementById("seconds");
+
+      function updateCountdown() {
+        const now = Date.now();
+        const distance = target - now;
+
+        if (distance <= 0) {
+          dayEl.textContent = "00";
+          hourEl.textContent = "00";
+          minuteEl.textContent = "00";
+          secondEl.textContent = "00";
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((distance / (1000 * 60)) % 60);
+        const seconds = Math.floor((distance / 1000) % 60);
+
+        dayEl.textContent = String(days).padStart(2, "0");
+        hourEl.textContent = String(hours).padStart(2, "0");
+        minuteEl.textContent = String(minutes).padStart(2, "0");
+        secondEl.textContent = String(seconds).padStart(2, "0");
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    }
+
+    function setupMobileMenu() {
+      const toggle = document.getElementById("mobileToggle");
+      const links = document.getElementById("navLinks");
+
+      toggle.addEventListener("click", () => {
+        links.classList.toggle("open");
+      });
+
+      links.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          links.classList.remove("open");
+        });
+      });
+    }
+
+    function setupRevealAnimations() {
+      const revealItems = document.querySelectorAll(".reveal");
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.14
+      });
+
+      revealItems.forEach(item => observer.observe(item));
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderEvents();
+      renderTabs("foodTabs", foodMenus, renderFoodMenu);
+      renderBeerList();
+      renderTabs("drinkTabs", drinkMenus, renderDrinkMenu);
+      startCountdown();
+      setupMobileMenu();
+      setupRevealAnimations();
+    });
+  </script>
+</body>
+</html>
